@@ -15,7 +15,7 @@ class UserSeeder extends Seeder
         // Create a specific test user with shop
         User::factory()->create([
             'name' => 'John Doe',
-            'email' => 'johndoe@ecommerce.com',
+            'email' => 'user@gmail.com',
         ]);
     }
 }
