@@ -1,0 +1,20 @@
+# Laravel Model Rules
+- For every model, ensure the `$fillable` array is updated whenever any column change occurs.
+- Ensure every model includes proper `$casts` definitions for all castable columns (e.g., dates, booleans, arrays, hashed passwords).
+
+# Architectural Rules
+- Project structure MUST follow: `request/route > controller > service`.
+- All business logic MUST reside in the service layer; controllers should only handle requests.
+- Use Laravel API Resources for ALL API responses.
+- Create a dedicated Form Request class for every API/CRUD operation to handle validation.
+- All models MUST extend `App\Models\BaseModel`.
+- Every model MUST include built-in soft delete support.
+- Update `postman_collection.json` whenever an API CRUD is created or modified. Ensure it follows the standard Postman Collection v2.1 format.
+- Use a single Form Request for both Store and Update operations in CRUDs.
+- Unique validation in Form Requests MUST ignore soft-deleted records using `->whereNull('deleted_at')`.
+- All CRUD services MUST support standard filtering (`q`, `status`, `limit`) and pagination.
+- Every CRUD operation MUST have a corresponding Policy for authorization.
+- Product Type Business Rules:
+    - **Simple**: Stock Managed (yes), Variants (no)
+    - **Variable**: Stock Managed (yes), Variants (yes)
+    - **Digital**: Stock Managed (no), Variants (optional). For digital products: `quantity` MUST be 0. Enforce this in `ProductRequest`.
